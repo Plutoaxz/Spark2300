@@ -3,7 +3,7 @@
  * app shell 预缓存；页面与静态资源网络优先、离线回退缓存；
  * 音频预缓存整文件，并对 Range 请求返回 206 片段，保证离线拖动/跳词。
  */
-var VERSION = 'v4';
+var VERSION = 'v6';
 var CACHE = 'spark2300-' + VERSION;
 var BASE = new URL('./', self.location.href).href;
 var SHELL = [

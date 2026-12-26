@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icons/icon.svg" width="96" height="96" alt="Spark 2300">
+  <img src="images/Spark2300-cover.png" alt="Spark 2300 封面" width="100%">
 </p>
 
 <h1 align="center">Spark 2300 核心词汇</h1>
@@ -38,11 +38,53 @@ Spark 2300 是一个面向高考英语词汇学习的静态 Web 应用，提供�
 - 首页 Day 1–15 看板
 - 全库英汉搜索
 - 已掌握标记与学习进度
-- 收藏 / 生词本
+- 生词本
 - 听音选词小测
 - CSV / Anki TSV 导出
+- 组内全部掌握后，词卡页自动切换 A 墨青金主题
+- 开屏随机显示激励语，停留约 2.2 秒
 - PWA 离线安装
 - Android 离线 APK
+
+## 应用界面
+
+<p align="center"><sub>词卡 · 看板 · 搜索 · 生词本 · 听音选词 · 导出</sub></p>
+
+<table>
+  <tr>
+    <td align="center"><a href="images/app-word-card.jpg"><img src="images/framed/app-word-card-framed.jpg" width="300" alt="词卡点读"></a><br><sub>词卡点读：大字词卡、音标、释义、搭配与播放器</sub></td>
+    <td align="center"><a href="images/app-dashboard.jpg"><img src="images/framed/app-dashboard-framed.jpg" width="300" alt="课程看板"></a><br><sub>课程看板：15 天 30 组，进度一眼看清</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="images/app-search.jpg"><img src="images/framed/app-search-framed.jpg" width="300" alt="全库搜索"></a><br><sub>全库搜索：输入英文或中文，直接定位词条</sub></td>
+    <td align="center"><a href="images/app-wordbook.jpg"><img src="images/framed/app-wordbook-framed.jpg" width="300" alt="生词本"></a><br><sub>生词本：收藏词集中复习，支持掌握标记</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="images/app-quiz.jpg"><img src="images/framed/app-quiz-framed.jpg" width="300" alt="听音选词"></a><br><sub>听音选词：4 选 1，一轮 10 题</sub></td>
+    <td align="center"><a href="images/app-quiz-result.jpg"><img src="images/framed/app-quiz-result-framed.jpg" width="300" alt="本轮结果"></a><br><sub>本轮结果：显示得分和正确率</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="images/app-export.jpg"><img src="images/framed/app-export-framed.jpg" width="300" alt="导出"></a><br><sub>CSV / Anki 导出：词表与卡片一键导出</sub></td>
+    <td align="center"><a href="images/app-quiz-setup.jpg"><img src="images/framed/app-quiz-setup-framed.jpg" width="300" alt="小测设置"></a><br><sub>小测设置：按组或全库选择范围</sub></td>
+  </tr>
+</table>
+
+## 原书参考
+
+<p align="center"><sub>原书封面、目录与内页（Day 1 / Day 11）</sub></p>
+
+<table>
+  <tr>
+    <td align="center"><a href="images/book-cover.jpg"><img src="images/framed/book-cover-framed.jpg" width="280" alt="原书封面"></a><br><sub>原书封面</sub></td>
+    <td align="center"><a href="images/book-contents.jpg"><img src="images/framed/book-contents-framed.jpg" width="280" alt="目录"></a><br><sub>目录</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="images/book-day1.jpg"><img src="images/framed/book-day1-framed.jpg" width="280" alt="Day 1 内页"></a><br><sub>Day 1 内页</sub></td>
+    <td align="center"><a href="images/book-day11.jpg"><img src="images/framed/book-day11-framed.jpg" width="280" alt="Day 11 内页"></a><br><sub>Day 11 内页</sub></td>
+  </tr>
+</table>
+
+> 原书图片仅用于展示内容来源与学习交流；文字、音频及原书图片版权归原权利人所有，请勿用于商业分发。
 
 ## 使用方式
 
@@ -86,6 +128,7 @@ http://127.0.0.1:8001/
 ├── manifest.webmanifest
 ├── icons/
 ├── audio/
+├── images/
 └── tools/
 ```
 
@@ -106,6 +149,9 @@ http://127.0.0.1:8001/
 - 进入组页时自动定位到第一个未掌握词。
 - 改进音频加载和 Audio Range 支持。
 - 提供完整离线 APK。
+- 每次启动添加开屏界面。
+- 组内全部掌握后，词卡页自动切换 A 墨青金主题。
+- 开屏改为 2.2 秒，随机显示激励语。
 
 ## 技术栈
 

@@ -565,3 +565,72 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
+
+/* =========================================================
+   开屏（每次页面加载显示一次）
+   ========================================================= */
+.splash{
+  position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center;
+  padding:24px; color:var(--ink);
+  background:
+    radial-gradient(760px 450px at 82% 8%, color-mix(in srgb,var(--gold) 18%, transparent), transparent 66%),
+    radial-gradient(760px 480px at 10% 92%, color-mix(in srgb,var(--accent2) 14%, transparent), transparent 70%),
+    var(--bg);
+  opacity:1; transition:opacity .38s ease, visibility .38s ease;
+}
+.splash.is-hiding{opacity:0; visibility:hidden; pointer-events:none}
+.splash-inner{width:min(100%,360px);text-align:center;transform:translateY(-2vh)}
+.splash-logo{width:76px;height:76px;display:block;margin:0 auto 18px;border-radius:21px;box-shadow:0 13px 30px color-mix(in srgb,var(--accent) 24%, transparent)}
+.splash-kicker{font-size:11px;letter-spacing:.18em;font-weight:700;color:var(--accent);text-transform:uppercase}
+.splash-title{font-family:var(--serif);font-size:clamp(38px,12vw,58px);line-height:1.02;margin:7px 0 8px;font-weight:700;letter-spacing:-.01em}
+.splash-title em{font-style:italic;color:var(--gold)}
+.splash-rule{width:58px;height:3px;border-radius:2px;margin:0 auto 13px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.splash-sub{margin:0;font-size:14px;letter-spacing:.06em;color:var(--muted)}
+.splash-foot{margin:22px 0 0;font-size:10px;letter-spacing:.14em;color:var(--muted);opacity:.75}
+@media (prefers-reduced-motion: reduce){ .splash{transition:none} .splash-inner{transform:none} }
+
+/* 全部掌握后的词卡页 A 主题（不改全应用主题） */
+body.group-complete{
+  --bg:#F7F1E3; --bg2:#F2EAD9; --card:#FFFFFF; --ink:#082A33; --ink2:#2C4755;
+  --muted:#566B70; --line:#D6C9B4; --line2:#E8DECB; --accent:#075E70;
+  --accent2:#C8871F; --accent-soft:#E8DCC4; --gold:#C8871F; --gold2:#E2AE4E;
+  --shadow:0 24px 55px rgba(80,55,20,.12), 0 3px 10px rgba(80,55,20,.06);
+}
+
+.group-page.is-complete{
+  --card:#FFFFFF; --ink:#082A33; --ink2:#2C4755; --muted:#566B70;
+  --line:#D6C9B4; --line2:#E8DECB; --accent:#075E70; --accent2:#C8871F;
+  --accent-soft:#E8DCC4; --gold:#C8871F; --gold2:#E2AE4E;
+  --shadow:0 24px 55px rgba(80,55,20,.12), 0 3px 10px rgba(80,55,20,.06);
+}
+.group-page.is-complete .ring{
+  background:conic-gradient(from -90deg, var(--gold) var(--deg), var(--line) 0);
+}
+.group-page.is-complete .ring::before{background:var(--card)}
+.group-page.is-complete .mlabel{color:var(--gold)}
+.group-page.is-complete .top h1::after{background:linear-gradient(90deg,var(--gold),var(--accent))}
+.group-page.is-complete .card{background:var(--card);border-color:var(--line)}
+@media (prefers-color-scheme: dark){
+  .group-page.is-complete{
+    --card:#1E1A12; --ink:#F6EBD8; --ink2:#D9C8A8; --muted:#B5A58A;
+    --line:#4A3B24; --line2:#332A1B; --accent:#D9A441; --accent2:#F0C66A;
+    --accent-soft:#3A2C18; --gold:#E2AE4E; --gold2:#F1CD8A;
+    --shadow:0 24px 55px rgba(0,0,0,.5), 0 3px 10px rgba(0,0,0,.25);
+  }
+}
+
+/* 开屏随机激励语 */
+.splash-quote{
+  max-width:320px; margin:16px auto 0; padding:0 8px;
+  font-size:14px; line-height:1.65; font-weight:600;
+  color:var(--ink); letter-spacing:.01em;
+}
+
+@media (prefers-color-scheme: dark){
+  body.group-complete{
+    --bg:#171209; --bg2:#1E180D; --card:#241D12; --ink:#F6EBD8; --ink2:#D9C8A8;
+    --muted:#B5A58A; --line:#4A3B24; --line2:#332A1B; --accent:#D9A441;
+    --accent2:#F0C66A; --accent-soft:#3A2C18; --gold:#E2AE4E; --gold2:#F1CD8A;
+    --shadow:0 24px 55px rgba(0,0,0,.5), 0 3px 10px rgba(0,0,0,.25);
+  }
+}

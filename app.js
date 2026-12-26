@@ -12,6 +12,24 @@
   var SPEEDS = [1, 0.75, 1.25];
   var SPEED_LABELS = ['1.0×', '0.75×', '1.25×'];
   var QUIZ_SIZE = 10;
+  var SPLASH_QUOTES = [
+    '今天多记住一个词，明天就少一点慌张。',
+    '不必一次全记住，今天先记住这一点。',
+    '你背过的每一个词，都会在某个时刻帮你。',
+    '慢慢来，比较快。',
+    '把不会的变成会的，把会的变成熟的。',
+    '现在多背一个，考场多一分底气。',
+    '你今天的坚持，就是考场上的熟悉。',
+    '别停下，2300 正在慢慢变成你的。',
+    '不积跬步，无以至千里。',
+    '锲而不舍，金石可镂。',
+    '日日行，不怕千万里；常常做，不怕千万事。',
+    '道虽迩，不行不至；事虽小，不为不成。',
+    '一个词，一步路。',
+    '今天，也算数。',
+    '你正在靠近。',
+    '继续，就好。'
+  ];
   var LS_KEYS = {
     mastered: 'spark2300:mastered',
     favs: 'spark2300:favs',
@@ -1490,6 +1508,9 @@
       });
       mCount.textContent = n;
       if (ring) ring.style.setProperty('--deg', (WORDS.length ? n / WORDS.length * 360 : 0) + 'deg');
+      var complete = WORDS.length > 0 && n === WORDS.length;
+      el.classList.toggle('is-complete', complete);
+      document.body.classList.toggle('group-complete', complete);
       if (cur >= 0) doneBtn.classList.toggle('active', Store.isMastered(WORDS[cur].id));
     }
 
@@ -1593,6 +1614,7 @@
     function cleanup() {
       playToken++;
       mode = 'idle';
+      document.body.classList.remove('group-complete');
       try { audio.pause(); } catch (e) {}
       document.removeEventListener('keydown', onKey);
       window.removeEventListener('resize', fitWord);
@@ -1654,7 +1676,37 @@
     });
   }
 
+  function showSplash() {
+    if (document.querySelector('.splash')) return;
+    var splash = document.createElement('div');
+    splash.className = 'splash';
+    splash.setAttribute('role', 'presentation');
+    var quote = SPLASH_QUOTES[Math.floor(Math.random() * SPLASH_QUOTES.length)];
+    splash.innerHTML =
+      '<div class="splash-inner">' +
+        '<img class="splash-logo" src="icons/icon-192.png" alt="">' +
+        '<div class="splash-kicker">CORE VOCABULARY</div>' +
+        '<div class="splash-title">Spark <em>2300</em></div>' +
+        '<div class="splash-rule"></div>' +
+        '<p class="splash-sub">高考英语核心词汇</p>' +
+        '<p class="splash-quote">' + esc(quote) + '</p>' +
+        '<p class="splash-foot">SPARK 2300</p>' +
+      '</div>';
+    document.body.appendChild(splash);
+    var remove = function () {
+      if (splash.parentNode) splash.parentNode.removeChild(splash);
+    };
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      setTimeout(remove, 2200);
+      return;
+    }
+    setTimeout(function () { splash.classList.add('is-hiding'); }, 1600);
+    setTimeout(remove, 2200);
+  }
+
   window.addEventListener('hashchange', renderRoute);
   registerServiceWorker();
   renderRoute();
+  showSplash();
 })();
